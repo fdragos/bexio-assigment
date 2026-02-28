@@ -1,0 +1,16 @@
+
+public class LlmClient {
+
+    private static final String LLM_ENDPOINT = "http://local-server";
+
+    public static String askLlm(String prompt) {
+        return RestAssured.given()
+                .contentType(ContentType.JSON)
+                .body("{ \"model\": \"some-model\", \"prompt\": \"" + prompt + "\", \"stream\": false }")
+            .when()
+                .post(LLM_ENDPOINT)
+            .then()
+                .extract()
+                .path("response");
+    }
+}
